@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TestClock</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Special+Gothic+Expanded+One&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            background-color: #FF3C00;
+            isolation: isolate;
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        #background-video {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        .clockparent {
+            font-family: "Press Start 2P", system-ui;
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            text-align: center;
+            cursor: pointer;
+            mix-blend-mode: screen;
+        }
+
+        .clock {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-weight: 400;
+            font-style: normal;
+            font-size: 180px;
+            line-height: 1;
+            letter-spacing: -106px;
+            padding-right: 106px;
+            white-space: nowrap;
+
+            background: linear-gradient(
+                180deg,
+                rgba(255, 40, 170, 0.25) 0%,
+                rgba(255, 50, 200, 0.65) 20%,
+                rgba(155, 50, 255, 0.9) 45%,
+                rgb(30, 150, 255) 75%,
+                rgb(40, 255, 210) 100%
+            );
+
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            -webkit-text-stroke: 0.5px rgba(170, 230, 255, 0.45);
+            paint-order: stroke fill;
+
+            filter: saturate(1.3) contrast(1.1);
+
+            transition:
+                transform 0.45s ease,
+                opacity 0.45s ease;
+        }
+
+        .clock:last-child {
+            background: linear-gradient(
+                180deg,
+                #ff28aa 0%,
+                #ff32c8 20%,
+                #9b32ff 45%,
+                #1e96ff 75%,
+                #28ffd2 100%
+            );
+
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+
+<body>
+
+    <video autoplay muted loop playsinline id="background-video">
+        <source src="bg.mp4" type="video/mp4">
+    </video>
+
+    <div class="clockparent"></div>
+
+    <script>
+        const clockparent = document.querySelector('.clockparent');
+
+        const maxClocks = 24;
+        const layerSpacing = 22;
+
+        clockparent.addEventListener("click", function () {
+            console.log("clicked on clock");
+        });
+
+        const zeroCheck = (integer) =>
+            integer < 10 ? '0' + integer : integer;
+
+        function updateLayers() {
+            const clocks = document.querySelectorAll('.clock');
+
+            clocks.forEach((clock, index) => {
+                const age = clocks.length - 1 - index;
+
+                clock.style.transform =
+                    `translate(-50%, calc(-50% - ${age * layerSpacing}px))`;
+
+                clock.style.zIndex = maxClocks - age;
+
+                clock.style.opacity =
+                    Math.max(0.15, 1 - age * 0.035);
+            });
+        }
+
+        function startClock() {
+            const timeDate = new Date();
+
+            const hour = zeroCheck(timeDate.getHours());
+            const minutes = zeroCheck(timeDate.getMinutes());
+            const seconds = zeroCheck(timeDate.getSeconds());
+
+            const newDiv = document.createElement("div");
+
+            newDiv.classList.add("clock");
+            newDiv.textContent = hour + ':' + minutes + ':' + seconds;
+
+            clockparent.appendChild(newDiv);
+
+            while (clockparent.children.length > maxClocks) {
+                clockparent.firstElementChild.remove();
+            }
+
+            updateLayers();
+
+            setTimeout(startClock, 1000);
+        }
+
+        startClock();
+    </script>
+
+</body>
+</html>

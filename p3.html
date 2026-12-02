@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TestClock</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        .clock {
+            font-family: "Press Start 2P", system-ui;
+            font-size: 180px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: normal;
+            letter-spacing: -90px;
+            width: 100vw;
+            background: linear-gradient(180deg, rgba(255, 56, 11, 0.8) 0%, rgba(180, 255, 4, 0.8) 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            -webkit-text-stroke: 1px #ffffff;
+            paint-order: stroke fill;
+        }
+        .clockparent {
+            position: fixed;
+            display: flex;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+        }
+        #color {
+            height: 100vh;
+            width: 100vw;
+            background: linear-gradient(180deg, rgba(12, 231, 255, 0.8) 0%, rgba(199, 0, 217, 0.8) 90%);
+            mix-blend-mode: difference;
+            z-index: 2;
+            position: fixed;
+            top: 0px;
+            left: 0px;
+        }
+    </style>
+</head>
+<body>
+    <div class="clockparent">
+    <div class="clock" id="clock2">
+    </div>
+    </div>
+    <div class="clockparent">
+    <div class="clock" id="clock3">
+    </div>
+    </div>
+    <div class="clockparent">
+    <div class="clock" id="clock4">
+    </div>
+    </div>
+    <div class="clockparent">
+    <div class="clock" id="clock5">
+    </div>
+    </div>
+    <div class="clockparent">
+    <div class="clock">
+    </div>
+    </div>
+    <div id="color">
+
+    </div>
+
+    <script>
+    const clock = document.querySelector('.clock')
+    const clock2 = document.querySelector('#clock2')
+    const clock3 = document.querySelector('#clock3')
+    const clock4 = document.querySelector('#clock4')
+    const clock5 = document.querySelector('#clock5')
+    zeroCheck = (integer) =>  integer < 10 ? '0' + integer : integer
+    startClock = () => {
+    timeDate = new Date()
+    let hour = zeroCheck(timeDate.getHours())
+    let minutes = zeroCheck(timeDate.getMinutes())
+    let hour2 = zeroCheck(timeDate.getHours())
+    let minutes2 = zeroCheck(timeDate.getMinutes())
+    let hour3 = zeroCheck(timeDate.getHours())
+    let minutes3 = zeroCheck(timeDate.getMinutes())
+    let seconds = zeroCheck(timeDate.getSeconds())
+    let seconds2 = zeroCheck(timeDate.getSeconds() - 1)
+    let seconds3 = zeroCheck(timeDate.getSeconds() - 2)
+    let seconds4 = zeroCheck(timeDate.getSeconds() - 3)
+    let seconds5 = zeroCheck(timeDate.getSeconds() - 4)
+    if (parseInt(hour) + parseInt(minutes) + parseInt(seconds) === 0) getDate()
+    clock.textContent = hour + ':' + minutes + ':' + seconds
+    setTimeout(() => {
+        clock2.textContent = hour + ':' + minutes + ':' + seconds2
+    }, 970);
+    setTimeout(() => {
+        clock3.textContent = hour + ':' + minutes + ':' + seconds3
+    }, 940);
+    setTimeout(() => {
+        clock4.textContent = hour + ':' + minutes + ':' + seconds4
+    }, 910);
+    setTimeout(() => {
+        clock5.textContent = hour + ':' + minutes + ':' + seconds5
+    }, 880);
+    setTimeout(startClock, 1000);
+    }
+    document.onload = startClock()
+    </script>
+</body>
+</html>
